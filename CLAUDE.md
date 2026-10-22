@@ -4,7 +4,7 @@ Quick orientation for Claude Code sessions on this repo.
 
 ## Stack
 
-- **Astro 6** (`astro.config.mjs`), `output: 'static'`
+- **Astro 7** (`astro.config.mjs`), `output: 'static'`; `compressHTML: true` is set on purpose to keep Astro 6 whitespace behaviour (v7 default `'jsx'` drops spaces between inline elements)
 - **Cloudflare Pages** deploy (`wrangler.jsonc`); `pages_build_output_dir: ./dist`
 - **Three.js** (`src/components/ModelViewer.astro`) for the interactive 3D hero + portfolio viewers
 - **Node 24** (`engines` in `package.json`)
@@ -50,6 +50,8 @@ Portfolio entries are in `src/content/portfolio/<category>/<slug>/index.md`. Eac
 ## Known type errors
 
 `npx astro check` reports 3 pre-existing errors in `functions/api/contact.ts` (missing Cloudflare Pages types). Not introduced by recent work — leave them unless explicitly asked.
+
+`public/draco/` is excluded in `tsconfig.json`: type-checking those Emscripten bundles made `astro check` run out of memory.
 
 ## Git workflow
 
